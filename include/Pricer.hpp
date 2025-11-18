@@ -5,7 +5,7 @@
 #include "Option.hpp"
 
 template<typename T>
-class MultiPricer
+class Pricer
 {
     double MC_price_;
     double compute_MonteCarlo(const T& opt, MarketData mkt, int n_sim)
@@ -15,19 +15,33 @@ class MultiPricer
         double sigma = mkt.get_volatility();
         double r = mkt.get_rates();
 
+        double dt = maturity / 252;
+
         double sum = 0.0;
 
         for(int i=0; i<n_sim; i++)
         {
-            sum += opt.simulate_payoff(S0, r, sigma);
+            std::vector<double> path;
+            path.reserve(253);
+
+            double S = S0;
+            path.push_back(S);
+
+            for(int j=0; j<252; j++)
+            {
+                S *= std::exp((r - 0.5*sigma*sigma)*dt + sigma*std::sqrt(dt)*rand_normal());
+                path.push_back(S);
+            }
+
+            // LookbackOption doit fournir payoff_from_path()
+            sum += opt.payoff_from_path(path);
         }
 
-        double result = std::exp(-r*maturity) * (sum/n_sim);
-        return result;
+        return std::exp(-r*maturity) * (sum/n_sim);
     }
 
     public :
-    MultiPricer(const T& opt, MarketData mkt)
+    Pricer(const T& opt, MarketData mkt)
     {
         MC_price_ = compute_MonteCarlo(opt, mkt,100000);
     }
