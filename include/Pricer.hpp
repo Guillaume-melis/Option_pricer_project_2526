@@ -3,6 +3,7 @@
 
 #include <vector>
 #include "Option.hpp"
+#include "Utils.hpp"
 
 template<typename T>
 class Pricer
