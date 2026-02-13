@@ -1,0 +1,7 @@
+<map id="PayOffLookback" name="PayOffLookback">
+<area shape="rect" id="Node000001" title="Abstract base class for lookback option payoffs." alt="" coords="98,5,216,31"/>
+<area shape="rect" id="Node000002" href="$class_pay_off_lookback_call.html" title="Floating&#45;strike lookback call payoff." alt="" coords="5,79,147,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,41,91,81,88,76,130,42"/>
+<area shape="rect" id="Node000003" href="$class_pay_off_lookback_put.html" title="Floating&#45;strike lookback put payoff." alt="" coords="171,79,309,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,39,229,79,224,79,182,44"/>
+</map>
